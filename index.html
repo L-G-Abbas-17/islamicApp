@@ -233,7 +233,7 @@ h1{flex:0 0 auto;font-size:clamp(15px,3.6vw,20px);line-height:1.1;letter-spacing
 </head>
 <body>
 <main class="wrap">
-<header><button class="install-app-btn" id="installAppBtn" type="button" hidden>＋ Install app</button><div class="menu-wrap"><span class="app-version" id="appVersion" title="App version 1.22">v1.22</span><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button><div class="mark">☾</div><div class="header-copy"><h1>Daily Prayer Times</h1><p class="subtitle">Your selected prayer timetable, with live prayer status</p></div><div class="menu-panel" id="menuPanel"><div class="menu-main" id="menuMain">
+<header><button class="install-app-btn" id="installAppBtn" type="button" hidden>＋ Install app</button><div class="menu-wrap"><span class="app-version" id="appVersion" title="App version 1.23">v1.23</span><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button><div class="mark">☾</div><div class="header-copy"><h1>Daily Prayer Times</h1><p class="subtitle">Your selected prayer timetable, with live prayer status</p></div><div class="menu-panel" id="menuPanel"><div class="menu-main" id="menuMain">
 <div class="menu-brand"><div class="menu-brand-icon">☾</div><div><div class="menu-title">Prayer Time</div><div class="menu-subtitle">APPLICATION MENU</div></div></div>
 <div class="menu-group-label">TIMETABLE</div>
 <select id="pdfSelect" aria-label="Choose a saved PDF"><option value="">No saved PDFs yet</option></select>
@@ -455,7 +455,7 @@ function buildPerformance(records,now){
     ];
     const items=[];
     windows.forEach(w=>{
-      const savedEntry=completions[key]?.[w.name]||null;const savedReason=savedEntry&&typeof savedEntry==="object"?(savedEntry.reason||""):"";const markedAsDoneWithoutTap=/^not\s*marked$/i.test(savedReason.trim());const done=!!completionTimestamp(savedEntry)||markedAsDoneWithoutTap;
+      const savedEntry=completions[key]?.[w.name]||null;const savedReason=savedEntry&&typeof savedEntry==="object"?(savedEntry.reason||""):"";const markedAsDoneWithoutTap=/^(?:not\s*marked|completed\s+but\s+not\s+marked)$/i.test(savedReason.trim());const done=!!completionTimestamp(savedEntry)||markedAsDoneWithoutTap;
       let state="upcoming";
       if(done){state="completed";completed++;}
       else if(w.end<=now){state="missed";missed++;}
