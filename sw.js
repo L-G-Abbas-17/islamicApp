@@ -1,4 +1,4 @@
-const CACHE_NAME = "prayer-time-pwa-v22";
+const CACHE_NAME = "prayer-time-pwa-v23";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(APP_SHELL);await self.skipWaiting();})());});
 self.addEventListener("activate", event => {event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("prayer-time-pwa-")&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})());});
